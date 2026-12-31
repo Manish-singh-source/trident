@@ -18,7 +18,45 @@
 
   if (still || !window.gsap || !window.ScrollTrigger || !window.SplitText) return;
 
-  // ---------- Opening: the video shows through the letters, and the I grows until it fills the screen ----------
+  // ---------- Opening: the video shows through the letters, and the trident grows until it fills the screen ----------
+  // The trident that stands in for the letter I. Units are the font size: x from its centre, y from the baseline.
+  function tridentShape() {
+    var path = new Path2D();
+    // left and right halves mirror each other: side is 1, then -1
+    function x(side, value) { return side * value; }
+    path.moveTo(0, -1);
+    [1, -1].forEach(function (side) {
+      var steps = [
+        ['L', 0.085, -0.79], ['L', 0.038, -0.81],                   // spear head
+        ['L', 0.038, -0.23],                                        // shaft
+        ['Q', 0.15, -0.22, 0.15, -0.38],                            // inside of the fork
+        ['L', 0.15, -0.67], ['L', 0.115, -0.65],
+        ['Q', 0.18, -0.76, 0.215, -0.91],                           // side prong tip
+        ['Q', 0.25, -0.76, 0.243, -0.6],
+        ['L', 0.235, -0.36],
+        ['C', 0.23, -0.17, 0.14, -0.11, 0.036, -0.11],              // outside of the fork
+        ['L', 0.028, 0.09], ['L', 0.058, 0.08], ['L', 0, 0.29]      // tail
+      ];
+      if (side === 1) {
+        steps.forEach(function (s) {
+          if (s[0] === 'L') path.lineTo(x(side, s[1]), s[2]);
+          else if (s[0] === 'Q') path.quadraticCurveTo(x(side, s[1]), s[2], x(side, s[3]), s[4]);
+          else path.bezierCurveTo(x(side, s[1]), s[2], x(side, s[3]), s[4], x(side, s[5]), s[6]);
+        });
+        return;
+      }
+      // the left half runs backwards, from the tail up to the spear head
+      for (var i = steps.length - 1; i > 0; i--) {
+        var s = steps[i], to = steps[i - 1].slice(-2);
+        if (s[0] === 'L') path.lineTo(x(side, to[0]), to[1]);
+        else if (s[0] === 'Q') path.quadraticCurveTo(x(side, s[1]), s[2], x(side, to[0]), to[1]);
+        else path.bezierCurveTo(x(side, s[3]), s[4], x(side, s[1]), s[2], x(side, to[0]), to[1]);
+      }
+    });
+    path.closePath();
+    return path;
+  }
+
   function opening() {
     var section = document.querySelector('.opening');
     var screen = section.querySelector('.opening__screen');
@@ -26,7 +64,9 @@
     var pen = canvas.getContext('2d');
     var start = section.querySelector('.opening__start');
     var end = section.querySelector('.opening__end');
-    var progress = 0, width, height, lines, size, focus, biggest;
+    var progress = 0, width, height, lines, size, fork, focus, biggest;
+    var trident = tridentShape();
+    var space = 0.5; // room the trident takes between R and D, in font sizes
 
     function font(px) { pen.font = '600 ' + px + 'px Cinzel, Georgia, serif'; }
 
@@ -37,22 +77,19 @@
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-      var words = width < 700 ? ['TRI', 'DENT'] : ['TRIDENT'];
+      // one row on every screen; phones get slimmer side margins so the word stays large
       font(100);
-      var widest = Math.max.apply(null, words.map(function (word) { return pen.measureText(word).width; }));
-      size = Math.min(width * 0.9 / widest * 100, height * 0.62);
+      var widest = pen.measureText('TR').width + space * 100 + pen.measureText('DENT').width;
+      size = Math.min(width * (width < 700 ? 0.94 : 0.9) / widest * 100, height * 0.62);
       font(size);
-      var cap = size * 0.7, gap = size * 0.92;
-      var top = (height - cap - gap * (words.length - 1)) / 2;
-      lines = words.map(function (word, i) {
-        return { text: word, x: (width - pen.measureText(word).width) / 2, y: top + cap + gap * i };
-      });
-      // the middle of the letter I
-      focus = {
-        x: lines[0].x + pen.measureText('TRI').width - pen.measureText('I').width / 2,
-        y: lines[0].y - cap / 2
-      };
-      biggest = Math.max(width, height * 0.3) / 2 / (size * 0.04) * 1.2;
+      var first = pen.measureText('TR').width + space * size;
+      var y = (height + size * 0.7) / 2;
+      var x = (width - first - pen.measureText('DENT').width) / 2;
+      lines = [{ text: 'TR', x: x, y: y }, { text: 'DENT', x: x + first, y: y }];
+      fork = { x: x + first - space * size / 2, y: y };
+      // the middle of the trident's shaft
+      focus = { x: fork.x, y: y - size * 0.52 };
+      biggest = Math.max(width, height * 0.3) / 2 / (size * 0.038) * 1.2;
     }
 
     function draw() {
@@ -74,6 +111,14 @@
         lines.forEach(function (line) { pen.strokeText(line.text, line.x, line.y); });
         pen.globalCompositeOperation = 'destination-out';
         lines.forEach(function (line) { pen.fillText(line.text, line.x, line.y); });
+        // the trident: same edge and cut-out, drawn in font-size units
+        pen.translate(fork.x, fork.y);
+        pen.scale(size, size);
+        pen.globalCompositeOperation = 'source-over';
+        pen.lineWidth = 3 / scale / size;
+        pen.stroke(trident);
+        pen.globalCompositeOperation = 'destination-out';
+        pen.fill(trident);
         pen.restore();
       }
       var arrive = Math.max(0, Math.min((progress - 0.66) / 0.2, 1));
