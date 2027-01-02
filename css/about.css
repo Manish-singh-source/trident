@@ -118,7 +118,7 @@
 
 /* Mobile: nothing is cut at the sides, so the strip runs downwards */
 @media (max-width: 700px) {
-  .opening__end { bottom: 48px; }
+  .opening__end { bottom: 92px; } /* clear of the WhatsApp button */
   .words { padding-block: 64px; }
   .reel__screen { padding-block: 56px; }
   .reel__strip {

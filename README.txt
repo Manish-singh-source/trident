@@ -41,6 +41,7 @@ BEFORE GOING LIVE
 PAGES
 index.php        Home
 about-us.php     About Us (also css/about.css, js/about.js, images/about/ and videos/about-*.mp4)
+services.php     Services (also css/services.css, js/services.js, images/services/ and videos/svc-*.mp4)
 header.php, navbar.php and footer.php are shared by every page.
 A page sets $title, $description and $path, and extra $styles and $scripts, at its top, before it includes header.php.
 The .html copies are for viewing without a PHP server. Do not upload them with the .php files.

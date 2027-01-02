@@ -13,7 +13,7 @@ $home    = $current === 'index.php' ? '' : 'index.php';
     <nav class="menu" data-lenis-prevent id="menu" aria-label="Main">
       <a href="<?= $home ?>#work">Work</a>
       <a href="<?= $home ?>#films">Films</a>
-      <a href="<?= $home ?>#services">Services</a>
+      <a href="services.php"<?= $current === 'services.php' ? ' aria-current="page"' : '' ?>>Services</a>
       <a href="about-us.php"<?= $current === 'about-us.php' ? ' aria-current="page"' : '' ?>>About</a>
       <a href="<?= $home ?>#fashion">Fashion</a>
       <a href="<?= $home ?>#academy">Film Academy</a>

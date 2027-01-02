@@ -116,7 +116,7 @@
     <section class="wrap section services" id="services">
       <div class="services__intro">
         <h2>What we make</h2>
-        <p>From concept to final cut, with our own in-house post-production studio.</p>
+        <p>From concept to final cut, with our own in-house post-production studio. <a class="text-link" href="services.php">See all services</a></p>
         <div class="services__media">
           <img class="is-active" src="images/studio-shoot.webp" alt="Two actors on set with lights and camera" width="765" height="536" loading="lazy">
           <img src="images/nfi-handbags.webp" alt="" width="1280" height="720" loading="lazy">
