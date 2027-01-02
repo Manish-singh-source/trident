@@ -45,7 +45,7 @@ include __DIR__ . '/navbar.php';
             <li><strong>Show the product</strong>We film it so that people want to hold it.</li>
             <li><strong>Win the sale</strong>One clear reason to buy, on TV and online.</li>
           </ol>
-          <a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Commercial%20ad" target="_blank" rel="noopener">Book a commercial ad</a>
+          <a class="text-link" href="book-now.php#ad">Book a commercial ad</a>
         </div>
       </div>
     </section>
@@ -64,7 +64,7 @@ include __DIR__ . '/navbar.php';
             <a class="text-link" href="https://www.youtube.com/watch?v=dMN4xx9YftY" data-video="dMN4xx9YftY" data-title="Tere Ishq Mein" target="_blank" rel="noopener">Tere Ishq Mein</a>
             <a class="text-link" href="https://www.youtube.com/watch?v=XS9aNN9bZVA" data-video="XS9aNN9bZVA" data-title="Hrid Main Aaye Mere Shyam" target="_blank" rel="noopener">Hrid Main Aaye Mere Shyam</a>
           </p>
-          <a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Film%20or%20music%20video" target="_blank" rel="noopener">Talk about your film or song</a>
+          <a class="text-link" href="book-now.php#film">Talk about your film or song</a>
         </div>
       </div>
     </section>
@@ -83,7 +83,7 @@ include __DIR__ . '/navbar.php';
         <div><h3>Show your factory</h3><p>Plant tours, 2D and 3D animation for what a camera cannot see.</p></div>
         <div><h3>Inspire your team</h3><p>Conferences, award nights and internal films.</p></div>
       </div>
-      <p class="wrap"><a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Corporate%20film" target="_blank" rel="noopener">Plan a corporate film</a></p>
+      <p class="wrap"><a class="text-link" href="book-now.php#corporate">Plan a corporate film</a></p>
     </section>
 
     <!-- WEDDINGS: pictures that move at different speeds -->
@@ -98,7 +98,7 @@ include __DIR__ . '/navbar.php';
             <li>Haldi, mehendi and wedding day</li>
             <li>Teaser, trailer and full film</li>
           </ul>
-          <a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Wedding%20film" target="_blank" rel="noopener">Check your wedding date</a>
+          <a class="text-link" href="book-now.php#wedding">Check your wedding date</a>
         </div>
         <img class="vows__dog" src="images/services/wedding-dog.webp" alt="Bride and groom hugging their dog in a garden" width="1280" height="720" loading="lazy">
         <div class="vows__dance"><video data-loop muted loop playsinline preload="none" poster="images/services/wedding.webp" width="960" height="540" aria-hidden="true" tabindex="-1"><source src="videos/svc-wedding.mp4" type="video/mp4"></video></div>
@@ -132,7 +132,7 @@ include __DIR__ . '/navbar.php';
         <img src="images/services/event-costumes.webp" alt="Dancers in bright feather costumes" width="939" height="625" loading="lazy">
         <img src="images/services/event-lounge.webp" alt="Lounge with cream sofas and a gold wall" width="939" height="625" loading="lazy">
       </div>
-      <a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Event%20management" target="_blank" rel="noopener">Plan your event</a>
+      <a class="text-link" href="book-now.php#event">Plan your event</a>
     </section>
 
     <!-- PHOTOGRAPHY: a camera viewfinder. Each button takes a new picture. -->
@@ -147,7 +147,7 @@ include __DIR__ . '/navbar.php';
           <button type="button" aria-pressed="false" data-shot="bakery"><strong>Bakery</strong><span>Cafes, bakeries and gift boxes</span></button>
           <button type="button" aria-pressed="false" data-shot="corporate"><strong>Corporate</strong><span>Openings, teams and company events</span></button>
           </div>
-          <a class="text-link" href="https://wa.me/918087881263?text=Hello%20Trident%2C%20I%20would%20like%20to%20book%3A%20Photography" target="_blank" rel="noopener">Book a photo shoot</a>
+          <a class="text-link" href="book-now.php#photography">Book a photo shoot</a>
         </div>
         <div class="finder__view">
           <img data-shot="food" data-focus="42% 46%" class="is-active" src="images/services/photo-platter.webp" alt="Baked dish on a wooden board with fresh vegetables" width="939" height="847" loading="lazy">

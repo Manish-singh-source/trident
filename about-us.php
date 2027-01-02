@@ -194,7 +194,7 @@ include __DIR__ . '/navbar.php';
       <div class="wrap closing__text">
         <h2>Let us bring your story to life</h2>
         <div class="closing__buttons">
-          <a class="button button--large" href="index.php#contact">Book Now</a>
+          <a class="button button--large" href="book-now.php">Book Now</a>
           <a class="button button--large button--outline" href="https://wa.me/918087881263" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
       </div>

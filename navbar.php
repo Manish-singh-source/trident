@@ -17,7 +17,8 @@ $home    = $current === 'index.php' ? '' : 'index.php';
       <a href="about-us.php"<?= $current === 'about-us.php' ? ' aria-current="page"' : '' ?>>About</a>
       <a href="<?= $home ?>#fashion">Fashion</a>
       <a href="<?= $home ?>#academy">Film Academy</a>
-      <a class="button button--small" href="<?= $home ?>#contact">Book Now</a>
+      <a href="contact.php"<?= $current === 'contact.php' ? ' aria-current="page"' : '' ?>>Contact</a>
+      <a class="button button--small" href="book-now.php"<?= $current === 'book-now.php' ? ' aria-current="page"' : '' ?>>Book Now</a>
     </nav>
   </div>
   </header>
